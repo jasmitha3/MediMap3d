@@ -1,0 +1,6 @@
+{
+  "name": "MediMap 3D",
+  "description": "Smart 3D hospital floor navigator, indoor wayfinding, and instant doctor appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
