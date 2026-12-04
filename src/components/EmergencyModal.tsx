@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, PhoneCall, AlertTriangle, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 interface EmergencyModalProps {
@@ -13,6 +13,12 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({
   onOpenEmergencyFloor,
 }) => {
   const [callTriggered, setCallTriggered] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setCallTriggered(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

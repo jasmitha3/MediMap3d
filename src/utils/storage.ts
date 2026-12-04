@@ -54,14 +54,21 @@ export function generateBookingId(): string {
   }
 }
 
+function formatLocalIsoDate(d: Date): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 export function getTomorrowDateLabel(): string {
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  return d.toISOString().split('T')[0];
+  return formatLocalIsoDate(d);
 }
 
 export function getTodayDateLabel(): string {
-  return new Date().toISOString().split('T')[0];
+  return formatLocalIsoDate(new Date());
 }
 
 export function formatFriendlyDate(isoDate: string): string {
